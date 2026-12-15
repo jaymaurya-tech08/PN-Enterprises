@@ -82,7 +82,6 @@ function sendWhatsApp(data) {
 Name: ${data.name}
 Mobile: ${data.phone}
 Product: ${data.product || 'General enquiry'}
-Quantity: ${data.quantity || 'Not specified'}
 Location: ${data.location || 'Not specified'}
 Message: ${data.message || 'Please contact me.'}`;
 
@@ -114,10 +113,11 @@ function Header() {
           className="brand"
           onClick={() => setOpen(false)}
         >
-          <span className="brand-mark">
-            <BrickWall />
-          </span>
-
+          <img
+              src="https://res.cloudinary.com/mkgo69bh/image/upload/v1797363258/Gold_and_Black_Minimalist_Construction_Company_Logo.png"
+              height="100" width="100"
+              alt="Building construction site"
+            />
           <span>
             PN <b>ENTERPRISES</b>
             <small>BUILDING MATERIALS & SUPPLY</small>
@@ -169,9 +169,11 @@ function Footer() {
 
         <div className="footer-main">
           <Link to="/" className="brand footer-brand">
-            <span className="brand-mark">
-              <BrickWall />
-            </span>
+            <img
+              src="https://res.cloudinary.com/mkgo69bh/image/upload/v1797363258/Gold_and_Black_Minimalist_Construction_Company_Logo.png"
+              height="100" width="100"
+              alt="Building construction site"
+            />
 
             <span>
               PN <b>ENTERPRISES</b>
@@ -242,7 +244,6 @@ function InquiryForm({ initial = '' }) {
     name: '',
     phone: '',
     product: initial,
-    quantity: '',
     location: '',
     message: ''
   });
@@ -299,15 +300,7 @@ function InquiryForm({ initial = '' }) {
         </select>
       </label>
 
-      <label>
-        Quantity / requirement
-        <input
-          name="quantity"
-          value={form.quantity}
-          onChange={update}
-          placeholder="e.g. 5,000 bricks"
-        />
-      </label>
+      
 
       <label className="full">
         Delivery location
@@ -736,7 +729,7 @@ function Products() {
             <em>for your needs.</em>
           </>
         }
-        sub="Explore the range of materials supplied by PN Enterprises. Send an enquiry for availability, quantity and delivery details."
+        sub="Explore the range of materials supplied by PN Enterprises. Send an enquiry for availability and delivery details."
         image="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1200&q=85"
       />
 
