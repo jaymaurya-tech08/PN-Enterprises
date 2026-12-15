@@ -2139,3 +2139,236 @@ h2 em {
   border: 1px solid rgba(201,164,95,0.35);
   box-shadow: 0 12px 35px rgba(0,0,0,0.07);
 }
+
+/* PREMIUM NAVBAR */
+.header {
+  background: linear-gradient(
+    110deg,
+    #fffdf8 0%,
+    #ffffff 55%,
+    #f7f3eb 100%
+  );
+  border-bottom: 1px solid rgba(201, 164, 95, 0.35);
+  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.035);
+}
+
+/* PREMIUM GOLD BUTTON */
+.btn-primary,
+.header .btn,
+.quote-button {
+  background: linear-gradient(
+    115deg,
+    #a77b3e 0%,
+    #d7b66f 35%,
+    #f1dba8 52%,
+    #c49a55 75%,
+    #96703b 100%
+  );
+  color: #171717;
+  border: 1px solid rgba(255,255,255,0.45);
+  box-shadow: 0 8px 22px rgba(166, 125, 60, 0.18);
+  transition: all 0.35s ease;
+}
+
+.btn-primary:hover,
+.header .btn:hover,
+.quote-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(166, 125, 60, 0.3);
+}
+
+/* PREMIUM FOOTER */
+.footer {
+  background:
+    radial-gradient(
+      ellipse at 95% 45%,
+      rgba(166, 125, 60, 0.22),
+      transparent 42%
+    ),
+    linear-gradient(120deg, #101010, #202020);
+  border-top: 1px solid rgba(201, 164, 95, 0.5);
+}
+
+/* LOGO FINISH */
+.logo img {
+  object-fit: contain;
+  transition: transform 0.35s ease;
+}
+
+.logo:hover img {
+  transform: scale(1.04);
+}
+
+/* GOLD NAVIGATION HOVER */
+.nav-links a {
+  transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+  color: #b68a48;
+}
+
+/* INQUIRY SECTION */
+.cta-section {
+  background: linear-gradient(
+    115deg,
+    #fffdf8,
+    #f8f4eb,
+    #fffdf8
+  );
+  border: 1px solid rgba(201, 164, 95, 0.28);
+}
+
+/* GOLD DECORATIVE DETAILS */
+.section-label {
+  color: #a77b3e;
+  letter-spacing: 2.5px;
+}
+
+/* =================================
+   PN ENTERPRISES - MOBILE FIX
+================================= */
+
+@media (max-width: 768px) {
+
+  /* HEADER */
+  .header {
+    width: 100%;
+    padding: 10px 0;
+  }
+
+  .nav-wrap {
+    width: 92%;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .logo {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .logo img {
+    width: 65px;
+    height: auto;
+  }
+
+  .nav-links {
+    display: none;
+  }
+
+  .header .phone,
+  .header .phone-link {
+    display: none;
+  }
+
+  .header .btn,
+  .header .btn-primary {
+    padding: 13px 15px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+
+  /* CTA SECTION */
+  .cta-section {
+    width: 90%;
+    margin: 45px auto;
+    padding: 28px 22px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 22px;
+  }
+
+  .cta-section h2 {
+    font-size: 27px;
+    line-height: 1.2;
+  }
+
+  .cta-section p {
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  .cta-section .btn,
+  .cta-section .btn-primary {
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* FOOTER */
+  .footer {
+    padding: 45px 0 30px;
+  }
+
+  .footer .container,
+  .footer-inner {
+    width: 90%;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 25px;
+    text-align: left;
+  }
+
+  .footer p {
+    line-height: 1.7;
+  }
+
+  .footer .logo img {
+    max-width: 90px;
+  }
+
+  /* WHATSAPP */
+  .whatsapp-float {
+    position: fixed;
+    right: 18px;
+    bottom: 18px;
+    z-index: 999;
+  }
+
+  .whatsapp-float:hover::after {
+    display: none;
+  }
+
+  /* PREVENT SIDEWAYS SCROLL */
+  body {
+    overflow-x: hidden;
+  }
+}
+
+/* SMALL PHONES */
+@media (max-width: 480px) {
+  .cta-section h2 {
+    font-size: 24px;
+  }
+
+  .header .btn,
+  .header .btn-primary {
+    padding: 11px 12px;
+    font-size: 11px;
+  }
+}
+
+/* MATCH NAVBAR INQUIRY BUTTON TO WHATSAPP BUTTON */
+.header .btn-primary,
+.header .btn {
+  background: #C9A45F !important;
+  background-image: none !important;
+  color: #171717 !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.header .btn-primary:hover,
+.header .btn:hover {
+  background: #B9914D !important;
+  transform: translateY(-2px);
+  box-shadow: none !important;
+}
