@@ -32,7 +32,7 @@ import {
 } from 'lucide-react';
 
 
-const WA = '918080613209';
+const WA = '919369782703';
 
 const address = 'Plot No. 734, S/N 3/6, Waghiwali Village, Vishwabharati Phata, Bhiwandi–Wada Road, Bhiwandi, Maharashtra – 421302';
 
