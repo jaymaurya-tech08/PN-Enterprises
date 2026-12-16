@@ -2372,3 +2372,232 @@ h2 em {
   transform: translateY(-2px);
   box-shadow: none !important;
 }
+
+/* =====================================
+   PN ENTERPRISES — ROUNDED LUXURY UI
+===================================== */
+
+:root {
+  --radius-small: 10px;
+  --radius-medium: 18px;
+  --radius-large: 26px;
+  --radius-xl: 34px;
+}
+
+/* HEADER */
+.header {
+  border-radius: 0 0 18px 18px;
+}
+
+/* HERO SECTION */
+.hero {
+  margin: 12px;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+}
+
+/* HERO IMAGE */
+.hero-image,
+.hero-visual img {
+  border-radius: 24px;
+}
+
+/* FLOATING CARDS */
+.floating-card,
+.hero-visual .card {
+  border-radius: var(--radius-medium);
+  overflow: hidden;
+}
+
+/* ALL MAIN BUTTONS */
+.btn,
+.btn-primary,
+button {
+  border-radius: var(--radius-small);
+}
+
+/* PRODUCT CARDS */
+.product-card {
+  border-radius: var(--radius-large);
+  overflow: hidden;
+  border: 1px solid rgba(201,164,95,0.25);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 18px 40px rgba(0,0,0,0.10);
+}
+
+/* PRODUCT IMAGES */
+.product-photo,
+.product-card img {
+  border-radius: 18px 18px 0 0;
+}
+
+/* CATEGORY FILTERS */
+.filter-btn,
+.category-btn,
+.product-filter button {
+  border-radius: 30px;
+}
+
+/* FORM INPUTS */
+input,
+textarea,
+select {
+  border-radius: var(--radius-small);
+}
+
+/* CTA SECTION */
+.cta-section {
+  border-radius: var(--radius-large);
+  overflow: hidden;
+}
+
+/* CONTACT FORM */
+.quote-form {
+  border-radius: var(--radius-large);
+  overflow: hidden;
+}
+
+/* FOOTER */
+.footer {
+  border-radius: 28px 28px 0 0;
+  overflow: hidden;
+}
+
+/* WHATSAPP FLOAT BUTTON */
+.whatsapp-float {
+  border-radius: 50%;
+}
+
+/* SMOOTH INTERACTIONS */
+a,
+button,
+.product-card,
+.floating-card {
+  transition-duration: 0.3s;
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+  .hero {
+    margin: 8px;
+    border-radius: 20px;
+  }
+
+  .product-card,
+  .cta-section,
+  .quote-form {
+    border-radius: 18px;
+  }
+
+  .footer {
+    border-radius: 20px 20px 0 0;
+  }
+}
+
+/* ROUNDED NAVBAR SEND INQUIRY BUTTON */
+.header .btn-primary,
+.header .btn,
+.nav-wrap .btn-primary,
+.nav-wrap .btn {
+  border-radius: 14px !important;
+  overflow: hidden;
+  background: #C9A45F;
+  color: #171717;
+  transition: all 0.3s ease;
+}
+
+.header .btn-primary:hover,
+.header .btn:hover,
+.nav-wrap .btn-primary:hover,
+.nav-wrap .btn:hover {
+  border-radius: 14px !important;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 22px rgba(201, 164, 95, 0.25);
+}
+
+/* PN ENTERPRISES — BUILT ON TRUST CARD */
+.hero-visual .image-stamp {
+  border-radius: 18px !important;
+  overflow: hidden;
+  position: absolute;
+  z-index: 5;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+  transition: border-radius 0.3s ease,
+              transform 0.3s ease,
+              box-shadow 0.3s ease;
+}
+
+.hero-visual .image-stamp:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 18px 35px rgba(0, 0, 0, 0.24);
+}
+
+/* Keep text and gold background intact */
+.hero-visual .image-stamp span,
+.hero-visual .image-stamp b,
+.hero-visual .image-stamp i {
+  position: relative;
+}
+
+/* ROUND ALL INNER PAGE HERO IMAGES */
+.page-hero-grid > img {
+  border-radius: 24px !important;
+  overflow: hidden;
+  display: block;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  box-shadow: 0 14px 35px rgba(0, 0, 0, 0.09);
+}
+
+/* PREMIUM HOVER EFFECT */
+.page-hero-grid > img:hover {
+  transform: scale(1.015);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.14);
+}
+
+/* PRODUCT CARD IMAGES */
+.product-photo {
+  border-radius: 20px 20px 0 0;
+  overflow: hidden;
+}
+
+.product-photo img {
+  border-radius: inherit;
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+  .page-hero-grid > img {
+    border-radius: 18px !important;
+  }
+}
+
+/* ROUND HERO IMAGE EDGES */
+.hero-visual img,
+.hero-image {
+  border-radius: 26px !important;
+}
+
+/* ROUND GOLD DECORATIVE OUTLINE */
+.hero-visual::before {
+  border-radius: 14px !important;
+}
+
+/* SMOOTH PREMIUM FINISH */
+.hero-visual {
+  overflow: visible;
+}
+
+@media (max-width: 768px) {
+  .hero-visual img,
+  .hero-image {
+    border-radius: 20px !important;
+  }
+
+  .hero-visual::before {
+    border-radius: 12px !important;
+  }
+}
