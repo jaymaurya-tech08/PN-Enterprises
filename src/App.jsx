@@ -42,31 +42,31 @@ const products = [
     name: 'Fly Ash Bricks',
     category: 'Bricks & Blocks',
     desc: 'Durable fly ash bricks manufactured for dependable masonry and construction.',
-    img: 'https://images.unsplash.com/photo-1590075865003-e48277faa558?auto=format&fit=crop&w=1000&q=85'
+    img: 'https://res.cloudinary.com/mkgo69bh/image/upload/v1797439860/1797439763620.jpg'
   },
   {
     name: 'Cement',
     category: 'Cement',
     desc: 'Cement options for a wide range of construction and infrastructure needs.',
-    img: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1000&q=85'
+    img: 'https://res.cloudinary.com/mkgo69bh/image/upload/v1797440147/Blog-18.jpg'
   },
   {
     name: 'Construction Sand',
     category: 'Sand & Aggregate',
     desc: 'Construction sand for masonry, concrete and other site requirements.',
-    img: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1000&q=85'
+    img: 'https://res.cloudinary.com/mkgo69bh/image/upload/v1797438830/1797412117534.jpg'
   },
   {
     name: 'Stone Aggregate',
     category: 'Sand & Aggregate',
     desc: 'Aggregates for concrete work, foundations and construction projects.',
-    img: 'https://images.unsplash.com/photo-1517581177682-a085bb7ffb15?auto=format&fit=crop&w=1000&q=85'
+    img: 'https://res.cloudinary.com/mkgo69bh/image/upload/v1797438830/1797412104559_2.jpg'
   },
   {
-    name: 'Concrete Blocks',
+    name: 'BRICKs',
     category: 'Bricks & Blocks',
     desc: 'Building blocks for practical and efficient construction.',
-    img: 'https://images.unsplash.com/photo-1601058268499-e52658b8bb88?auto=format&fit=crop&w=1000&q=85'
+    img: 'https://res.cloudinary.com/mkgo69bh/image/upload/v1797440149/IMG_cf556bac-c5df-47ad-bba4-0f5241d01ef5.jpg'
   },
   {
     name: 'Other Building Materials',
@@ -730,8 +730,8 @@ function Products() {
           </>
         }
         sub="Explore the range of materials supplied by PN Enterprises. Send an enquiry for availability and delivery details."
-        image="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1200&q=85"
-      />
+        image="https://res.cloudinary.com/mkgo69bh/image/upload/v1797438793/1797412471666_2.jpg"
+  />
 
 
       <section className="section-pad products-section">
@@ -815,7 +815,7 @@ function WhyUs() {
           </>
         }
         sub="A practical, service-first approach to construction material manufacturing and supply."
-        image="https://images.unsplash.com/photo-1590725140246-20acddc5c9c2?auto=format&fit=crop&w=1200&q=85"
+        image="https://res.cloudinary.com/mkgo69bh/image/upload/v1797438836/1797413536076.png"
       />
 
 
@@ -917,7 +917,7 @@ function Contact() {
           </>
         }
         sub="Get in touch for product enquiries, bulk requirements and construction material supply."
-        image="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=85"
+        image="https://res.cloudinary.com/mkgo69bh/image/upload/v1797438783/1797412198336.jpg"
       />
 
 
