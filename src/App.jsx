@@ -263,7 +263,7 @@ function InquiryForm({ initial = '' }) {
     >
 
       <label>
-        Your name *
+         """'Your Name *
         <input
           name="name"
           value={form.name}
