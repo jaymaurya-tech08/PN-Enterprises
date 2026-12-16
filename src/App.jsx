@@ -212,11 +212,11 @@ function Footer() {
 }
 
 
-function PageHero({ eyebrow, title, sub, image }) {
+
+function PageHero({ eyebrow, title, sub, image, downloadUrl }) {
   return (
     <section className="page-hero">
       <div className="container page-hero-grid">
-
         <div>
           <div className="section-label">
             <span />
@@ -225,6 +225,18 @@ function PageHero({ eyebrow, title, sub, image }) {
 
           <h1>{title}</h1>
 
+          {downloadUrl && (
+            <a
+              href={downloadUrl}
+              download="PN-Enterprises-Quotation.pdf"
+              className="btn btn-yellow"
+              style={{ marginTop: '24px' }}
+            >
+              Download Quotation
+              <ArrowUpRight size={18} />
+            </a>
+          )}
+
           <p>{sub}</p>
         </div>
 
@@ -232,11 +244,11 @@ function PageHero({ eyebrow, title, sub, image }) {
           src={image}
           alt="Construction and building materials"
         />
-
       </div>
     </section>
   );
 }
+
 
 
 function InquiryForm({ initial = '' }) {
@@ -768,6 +780,7 @@ function Products() {
 }
 
 
+
 function WhyUs() {
   const items = [
     [
@@ -804,7 +817,6 @@ function WhyUs() {
 
   return (
     <>
-
       <PageHero
         eyebrow="WHY CHOOSE US"
         title={
@@ -816,8 +828,8 @@ function WhyUs() {
         }
         sub="A practical, service-first approach to construction material manufacturing and supply."
         image="https://res.cloudinary.com/mkgo69bh/image/upload/v1797438836/1797413536076.png"
+        downloadUrl="/quotation.pdf"
       />
-
 
       <section className="section-pad">
         <div className="container">
@@ -842,7 +854,6 @@ function WhyUs() {
               coordinated supply.
             </p>
           </div>
-
 
           <div className="reasons-grid">
             {items.map(([I, t, d], i) => (
@@ -870,7 +881,6 @@ function WhyUs() {
         </div>
       </section>
 
-
       <section className="owner-band">
         <div className="container owner-band-inner">
 
@@ -893,10 +903,10 @@ function WhyUs() {
 
         </div>
       </section>
-
     </>
   );
 }
+
 
 
 function Contact() {
