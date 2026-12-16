@@ -17,6 +17,7 @@ import {
   X,
   ArrowRight,
   ArrowUpRight,
+  ArrowDownToLine,
   Phone,
   MapPin,
   MessageCircle,
@@ -388,6 +389,13 @@ function Home() {
               <Link to="/contact" className="btn btn-outline">
                 Send an inquiry <ArrowRight />
               </Link>
+               <a
+    href="/quotation.pdf"
+    download="PN-Enterprises-Quotation.pdf"
+    className="btn btn-outline"
+  >
+    Download Quotation <ArrowDownToLine />
+  </a>
             </div>
 
             <div className="hero-proof">
