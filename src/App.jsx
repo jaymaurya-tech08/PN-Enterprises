@@ -1,5 +1,5 @@
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 
 import {
   BrowserRouter,
@@ -13,7 +13,6 @@ import {
 import { motion } from 'motion/react';
 
 import {
-  BrickWall,
   Menu,
   X,
   ArrowRight,
@@ -28,11 +27,8 @@ import {
   HardHat,
   Award,
   Package,
-  Users,
   Target,
   Mail,
-  Play,
-  Building2,
   Layers
 } from 'lucide-react';
 
@@ -42,9 +38,7 @@ import {
 // =====================================================
 
 const WA = '919369782703';
-
 const PHONE = '+918080613209';
-
 const GSTIN = '27BAPPY7113N1ZS';
 
 const address =
@@ -62,9 +56,12 @@ const images = {
   about: `${ASSETS}/IMG-20261219-WA0012.jpg`,
   products: `${ASSETS}/IMG-20261219-WA0017.jpg`,
   contact: `${ASSETS}/IMG-20261219-WA0018.jpg`,
-
   flyAshBricks: `${ASSETS}/IMG-20261219-WA0000.jpg`,
-  buildingBricks: `${ASSETS}/IMG-20261219-WA0005.jpg`
+  buildingBricks: `${ASSETS}/IMG-20261219-WA0005.jpg`,
+  cement: `${ASSETS}/IMG-20261219-WA0030.jpg`,
+  csand: `${ASSETS}/IMG-20261219-WA0031.jpg`,
+  aggregate: `${ASSETS}/IMG-20261219-WA0032.jpg`,
+  other: `${ASSETS}/IMG-20261219-WA0033.jpg`,
 };
 
 const videos = {
@@ -85,28 +82,27 @@ const products = [
     img: images.flyAshBricks,
     hasImage: true
   },
-
   {
     name: 'Cement',
     category: 'Cement',
     desc: 'Cement options for a wide range of construction and infrastructure needs.',
-    hasImage: false
+    img: images.cement,
+    hasImage: true
   },
-
   {
     name: 'Construction Sand',
     category: 'Sand & Aggregate',
     desc: 'Construction sand for masonry, concrete and other site requirements.',
-    hasImage: false
+    img: images.csand,
+    hasImage: true
   },
-
   {
     name: 'Stone Aggregate',
     category: 'Sand & Aggregate',
     desc: 'Aggregates for concrete work, foundations and construction projects.',
-    hasImage: false
+    img: images.aggregate,
+    hasImage: true
   },
-
   {
     name: 'Building Bricks',
     category: 'Bricks & Blocks',
@@ -114,12 +110,12 @@ const products = [
     img: images.buildingBricks,
     hasImage: true
   },
-
   {
     name: 'Other Building Materials',
     category: 'Other Materials',
     desc: 'Tell us what your project needs and our team will assist with availability.',
-    hasImage: false
+    img: images.other,
+    hasImage: true
   }
 ];
 
@@ -129,7 +125,6 @@ const products = [
 // =====================================================
 
 function sendWhatsApp(data) {
-
   const message = `Hello PN Enterprises, I would like to make an enquiry.
 
 Name: ${data.name}
@@ -150,7 +145,6 @@ Message: ${data.message || 'Please contact me.'}`;
 // =====================================================
 
 function Header() {
-
   const [open, setOpen] = useState(false);
 
   const links = [
@@ -162,9 +156,7 @@ function Header() {
   ];
 
   return (
-
     <header className="header">
-
       <div className="container nav-wrap">
 
         <Link
@@ -172,28 +164,23 @@ function Header() {
           className="brand"
           onClick={() => setOpen(false)}
         >
-
           <img
-  src="/assets/logo.jpg"
-  alt="PN Enterprises Logo"
-  height={48} width={48}
-  className="brand-logo"
-/>
+            src="/assets/logo.jpg"
+            alt="PN Enterprises Logo"
+            height={48}
+            width={48}
+            className="brand-logo"
+          />
 
-<span>
-  PN <b>ENTERPRISES</b>
-  <small>BUILDING MATERIALS & SUPPLY</small>
-</span>
-
-        
-
+          <span>
+            PN <b>ENTERPRISES</b>
+            <small>BUILDING MATERIALS & SUPPLY</small>
+          </span>
         </Link>
 
 
         <nav className={open ? 'nav-links open' : 'nav-links'}>
-
           {links.map(([name, path]) => (
-
             <NavLink
               key={path}
               to={path}
@@ -202,14 +189,11 @@ function Header() {
             >
               {name}
             </NavLink>
-
           ))}
-
         </nav>
 
 
         <div className="nav-actions">
-
           <a className="nav-phone" href={`tel:${PHONE}`}>
             <Phone size={15} />
             +91 80806 13209
@@ -221,7 +205,6 @@ function Header() {
           >
             Send Inquiry <ArrowUpRight size={16} />
           </Link>
-
         </div>
 
 
@@ -234,11 +217,8 @@ function Header() {
         </button>
 
       </div>
-
     </header>
-
   );
-
 }
 
 
@@ -247,30 +227,25 @@ function Header() {
 // =====================================================
 
 function Footer() {
-
   return (
-
     <footer className="footer">
-
       <div className="container">
 
         <div className="footer-main">
 
           <Link to="/" className="brand footer-brand">
+            <img
+              src="/assets/logo.jpg"
+              alt="PN Enterprises Logo"
+              height={48}
+              width={48}
+              className="brand-logo"
+            />
 
-           <img
-  src="/assets/logo.jpg"
-  alt="PN Enterprises Logo"
-  height={48} width={48}
-  className="brand-logo"
-/>
-
-<span>
-  PN <b>ENTERPRISES</b>
-  <small>BUILDING MATERIALS & SUPPLY</small>
-</span>
-
-           
+            <span>
+              PN <b>ENTERPRISES</b>
+              <small>BUILDING MATERIALS & SUPPLY</small>
+            </span>
           </Link>
 
 
@@ -293,7 +268,6 @@ function Footer() {
 
 
         <div className="footer-bottom">
-
           <span>
             © {new Date().getFullYear()} PN Enterprises.
             All rights reserved.
@@ -302,15 +276,11 @@ function Footer() {
           <span>GSTIN: {GSTIN}</span>
 
           <Link to="/contact">Contact us</Link>
-
         </div>
 
       </div>
-
     </footer>
-
   );
-
 }
 
 
@@ -325,26 +295,19 @@ function PageHero({
   image,
   downloadUrl
 }) {
-
   return (
-
     <section className="page-hero">
-
       <div className="container page-hero-grid">
 
         <div>
-
           <div className="section-label">
             <span />
             {eyebrow}
           </div>
 
-
           <h1>{title}</h1>
 
-
           {downloadUrl && (
-
             <a
               href={downloadUrl}
               download="PN-Enterprises-Quotation.pdf"
@@ -354,12 +317,9 @@ function PageHero({
               Download Quotation
               <ArrowDownToLine size={18} />
             </a>
-
           )}
 
-
           <p>{sub}</p>
-
         </div>
 
 
@@ -369,11 +329,8 @@ function PageHero({
         />
 
       </div>
-
     </section>
-
   );
-
 }
 
 
@@ -387,9 +344,7 @@ function VideoCard({
   description,
   featured = false
 }) {
-
   return (
-
     <motion.article
       className="product-card video-card"
       initial={{ opacity: 0, y: 20 }}
@@ -408,7 +363,6 @@ function VideoCard({
       >
 
         {featured && (
-
           <span
             style={{
               position: 'absolute',
@@ -425,8 +379,8 @@ function VideoCard({
           >
             FEATURED VIDEO
           </span>
-
         )}
+
 
         <video
           src={src}
@@ -447,17 +401,12 @@ function VideoCard({
 
 
       <div className="product-info">
-
         <h3>{title}</h3>
-
         <p>{description}</p>
-
       </div>
 
     </motion.article>
-
   );
-
 }
 
 
@@ -466,9 +415,7 @@ function VideoCard({
 // =====================================================
 
 function ProductCard({ p }) {
-
   return (
-
     <article className="product-card">
 
       <div
@@ -481,13 +428,11 @@ function ProductCard({ p }) {
       >
 
         {p.hasImage ? (
-
           <img
             src={p.img}
             alt={p.name}
             loading="lazy"
           />
-
         ) : (
 
           <div
@@ -503,7 +448,6 @@ function ProductCard({ p }) {
               color: '#777'
             }}
           >
-
             <Layers size={48} strokeWidth={1.3} />
 
             <span
@@ -519,11 +463,8 @@ function ProductCard({ p }) {
             <span style={{ fontSize: '11px' }}>
               Product image coming soon
             </span>
-
           </div>
-
         )}
-
 
         <span className="product-tag">
           {p.category}
@@ -533,11 +474,8 @@ function ProductCard({ p }) {
 
 
       <div className="product-info">
-
         <h3>{p.name}</h3>
-
         <p>{p.desc}</p>
-
 
         <Link
           to="/contact"
@@ -546,13 +484,10 @@ function ProductCard({ p }) {
         >
           Send inquiry <ArrowRight size={16} />
         </Link>
-
       </div>
 
     </article>
-
   );
-
 }
 
 
@@ -561,30 +496,24 @@ function ProductCard({ p }) {
 // =====================================================
 
 function InquiryForm({ initial = '' }) {
-
   const [form, setForm] = useState({
-
     name: '',
     phone: '',
     product: initial,
     location: '',
     message: ''
-
   });
 
 
   const update = (e) => {
-
     setForm((previous) => ({
       ...previous,
       [e.target.name]: e.target.value
     }));
-
   };
 
 
   return (
-
     <form
       className="quote-form"
       onSubmit={(e) => {
@@ -594,7 +523,6 @@ function InquiryForm({ initial = '' }) {
     >
 
       <label>
-
         Your Name *
 
         <input
@@ -605,12 +533,10 @@ function InquiryForm({ initial = '' }) {
           required
           placeholder="Enter your name"
         />
-
       </label>
 
 
       <label>
-
         Mobile number *
 
         <input
@@ -622,12 +548,10 @@ function InquiryForm({ initial = '' }) {
           pattern="[0-9+() -]{10,}"
           placeholder="Enter mobile number"
         />
-
       </label>
 
 
       <label>
-
         Product required
 
         <select
@@ -635,24 +559,18 @@ function InquiryForm({ initial = '' }) {
           value={form.product}
           onChange={update}
         >
-
           <option value="">Select a product</option>
 
           {products.map((p) => (
-
             <option key={p.name} value={p.name}>
               {p.name}
             </option>
-
           ))}
-
         </select>
-
       </label>
 
 
       <label className="full">
-
         Delivery location
 
         <input
@@ -662,12 +580,10 @@ function InquiryForm({ initial = '' }) {
           onChange={update}
           placeholder="City / area"
         />
-
       </label>
 
 
       <label className="full">
-
         Message
 
         <textarea
@@ -677,7 +593,6 @@ function InquiryForm({ initial = '' }) {
           rows="4"
           placeholder="Tell us about your requirement"
         />
-
       </label>
 
 
@@ -696,20 +611,129 @@ function InquiryForm({ initial = '' }) {
       </small>
 
     </form>
-
   );
-
 }
 
 
 // =====================================================
-// 11. HOME PAGE
+// 11. AUTOMATIC VIDEO SLIDER
+// =====================================================
+
+const videoItems = [
+  {
+    src: videos.featured,
+    title: 'Inside PN Enterprises',
+    description:
+      'Explore our business activities and construction material operations.'
+  },
+  {
+    src: videos.manufacturing,
+    title: 'Fly Ash Brick Manufacturing',
+    description:
+      'A closer look at our brick manufacturing process.'
+  }
+];
+
+
+function VideoSlider() {
+  const [active, setActive] = useState(0);
+
+
+  // Automatically change video every 7 seconds
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setActive((prev) => (prev + 1) % videoItems.length);
+    }, 7000);
+
+    return () => clearInterval(timer);
+  }, []);
+
+
+  const next = () => {
+    setActive((prev) => (prev + 1) % videoItems.length);
+  };
+
+
+  const previous = () => {
+    setActive((prev) =>
+      (prev - 1 + videoItems.length) % videoItems.length
+    );
+  };
+
+
+  return (
+    <div className="video-slider">
+
+      <div className="video-slider-track">
+
+        {videoItems.map((video, index) => (
+          <div
+            className={`video-slide ${
+              active === index ? 'active' : ''
+            }`}
+            key={video.title}
+          >
+
+            {active === index && (
+              <video
+                src={video.src}
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="auto"
+              />
+            )}
+
+
+            <div className="video-slide-overlay">
+              <h3>{video.title}</h3>
+              <p>{video.description}</p>
+            </div>
+
+          </div>
+        ))}
+
+      </div>
+
+
+      <div className="video-slider-controls">
+
+        <button
+          type="button"
+          onClick={previous}
+          aria-label="Previous video"
+        >
+          ←
+        </button>
+
+
+        <span>
+          0{active + 1} / 0{videoItems.length}
+        </span>
+
+
+        <button
+          type="button"
+          onClick={next}
+          aria-label="Next video"
+        >
+          →
+        </button>
+
+      </div>
+
+    </div>
+  );
+}
+
+
+// =====================================================
+// 12. HOME PAGE
 // =====================================================
 
 function Home() {
-
   return (
-
     <>
 
       {/* HERO SECTION */}
@@ -717,7 +741,6 @@ function Home() {
       <section className="hero">
 
         <div className="hero-grid" />
-
 
         <div className="container hero-inner">
 
@@ -749,21 +772,13 @@ function Home() {
 
             <div className="hero-buttons">
 
-              <Link
-                to="/products"
-                className="btn btn-yellow"
-              >
+              <Link to="/products" className="btn btn-yellow">
                 Explore products <ArrowUpRight />
               </Link>
 
-
-              <Link
-                to="/contact"
-                className="btn btn-outline"
-              >
+              <Link to="/contact" className="btn btn-outline">
                 Send an inquiry <ArrowRight />
               </Link>
-
 
               <a
                 href="/quotation.pdf"
@@ -783,15 +798,11 @@ function Home() {
               </div>
 
               <div>
-
-                <b>
-                  Manufacturer & building material supplier
-                </b>
+                <b>Manufacturer & building material supplier</b>
 
                 <span>
                   Serving project and bulk material requirements
                 </span>
-
               </div>
 
             </div>
@@ -807,21 +818,17 @@ function Home() {
           >
 
             <div className="hero-image">
-
               <img
                 src={images.hero}
                 alt="PN Enterprises construction site"
               />
-
             </div>
 
 
             <div className="image-stamp">
-
               <span>BUILT ON</span>
               <b>TRUST.</b>
               <i>DELIVERED WITH PURPOSE.</i>
-
             </div>
 
 
@@ -844,13 +851,11 @@ function Home() {
 
 
         <div className="container hero-bottom">
-
           <span>
             FLY ASH BRICKS · CEMENT · SAND · AGGREGATE
           </span>
 
           <span>MAHARASHTRA, INDIA</span>
-
         </div>
 
       </section>
@@ -859,7 +864,6 @@ function Home() {
       {/* TRUST STRIP */}
 
       <section className="trust-strip">
-
         <div className="container trust-grid">
 
           {[
@@ -877,20 +881,17 @@ function Home() {
           ))}
 
         </div>
-
       </section>
 
 
-      {/* FEATURED VIDEOS - BEFORE PRODUCTS */}
+      {/* FEATURED VIDEO SLIDER */}
 
       <section className="section-pad">
-
         <div className="container">
 
           <div className="section-heading">
 
             <div>
-
               <div className="section-label">
                 <span />
                 INSIDE PN ENTERPRISES
@@ -901,7 +902,6 @@ function Home() {
                 <br />
                 <em>in action.</em>
               </h2>
-
             </div>
 
 
@@ -913,57 +913,27 @@ function Home() {
           </div>
 
 
-          <div
-            className="product-grid featured-video-grid"
-            style={{
-              gridTemplateColumns: 'repeat(2, minmax(0, 1fr))'
-            }}
-          >
-
-            <VideoCard
-              src={videos.featured}
-              title="Inside PN Enterprises"
-              description="Explore our business activities and construction material operations."
-              featured={true}
-            />
-
-
-            <VideoCard
-              src={videos.manufacturing}
-              title="Our Manufacturing Process"
-              description="A closer look at our brick manufacturing activities."
-              featured={true}
-            />
-
-          </div>
+          <VideoSlider />
 
 
           <div className="center-action">
-
-            <Link
-              to="/about"
-              className="btn btn-dark"
-            >
+            <Link to="/about" className="btn btn-dark">
               Know more about us <ArrowRight />
             </Link>
-
           </div>
 
         </div>
-
       </section>
 
 
-      {/* PRODUCT PREVIEW - ONLY TWO PRODUCTS */}
+      {/* PRODUCT PREVIEW */}
 
       <section className="section-pad">
-
         <div className="container">
 
           <div className="section-heading">
 
             <div>
-
               <div className="section-label">
                 <span />
                 OUR PRODUCT RANGE
@@ -974,7 +944,6 @@ function Home() {
                 <br />
                 <em>stronger foundations.</em>
               </h2>
-
             </div>
 
 
@@ -991,41 +960,28 @@ function Home() {
             {products
               .filter((p) => p.hasImage)
               .map((p) => (
-
-                <ProductCard
-                  key={p.name}
-                  p={p}
-                />
-
+                <ProductCard key={p.name} p={p} />
               ))}
 
           </div>
 
 
           <div className="center-action">
-
-            <Link
-              to="/products"
-              className="btn btn-dark"
-            >
+            <Link to="/products" className="btn btn-dark">
               View complete catalogue <ArrowRight />
             </Link>
-
           </div>
 
         </div>
-
       </section>
 
 
       {/* OWNER INTRODUCTION */}
 
       <section className="owner-band">
-
         <div className="container owner-band-inner">
 
           <div>
-
             <div className="section-label text-yellow-400">
               <span />
               A PERSONAL COMMITMENT
@@ -1040,30 +996,23 @@ function Home() {
               dependable materials, clear communication and
               customer-first service.
             </p>
-
           </div>
 
 
-          <Link
-            to="/about"
-            className="btn btn-yellow"
-          >
+          <Link to="/about" className="btn btn-yellow">
             Meet the business <ArrowUpRight />
           </Link>
 
         </div>
-
       </section>
 
 
       {/* FINAL CTA */}
 
       <section className="section-pad">
-
         <div className="container mini-cta">
 
           <div>
-
             <div className="section-label">
               <span />
               HAVE A PROJECT IN MIND?
@@ -1075,42 +1024,31 @@ function Home() {
               Share your requirement and our team will connect
               with you on WhatsApp.
             </p>
-
           </div>
 
 
-          <Link
-            to="/contact"
-            className="btn btn-yellow"
-          >
+          <Link to="/contact" className="btn btn-yellow">
             Send inquiry <ArrowUpRight />
           </Link>
 
         </div>
-
       </section>
 
     </>
-
   );
-
 }
 
 
 // =====================================================
-// 12. ABOUT US PAGE
+// 13. ABOUT US PAGE
 // =====================================================
 
 function About() {
-
   return (
-
     <>
 
       <PageHero
-
         eyebrow="ABOUT PN ENTERPRISES"
-
         title={
           <>
             Building trust
@@ -1118,33 +1056,26 @@ function About() {
             <em>through quality.</em>
           </>
         }
-
         sub="A manufacturer and supplier of construction materials, focused on dependable products and long-term customer relationships."
-
         image={images.about}
-
       />
 
 
       {/* ABOUT BUSINESS */}
 
       <section className="section-pad">
-
         <div className="container about-grid">
 
           <div>
-
             <div className="section-label">
               <span />
               OUR STORY
             </div>
 
-
             <h2>
               Strong foundations start with
               <em> the right partner.</em>
             </h2>
-
           </div>
 
 
@@ -1176,30 +1107,24 @@ function About() {
 
 
             <div className="gst-card">
-
               <span>GST IDENTIFICATION NUMBER</span>
-
               <b>{GSTIN}</b>
-
             </div>
 
           </div>
 
         </div>
-
       </section>
 
 
       {/* MANUFACTURING VIDEO */}
 
       <section className="section-pad">
-
         <div className="container">
 
           <div className="section-heading">
 
             <div>
-
               <div className="section-label">
                 <span />
                 OUR MANUFACTURING
@@ -1210,7 +1135,6 @@ function About() {
                 <br />
                 <em>to your project.</em>
               </h2>
-
             </div>
 
 
@@ -1228,46 +1152,33 @@ function About() {
               margin: '0 auto'
             }}
           >
-
             <VideoCard
               src={videos.manufacturing}
               title="Fly Ash Brick Manufacturing"
               description="Watch our manufacturing activities at PN Enterprises."
               featured={true}
             />
-
           </div>
 
         </div>
-
       </section>
 
 
       {/* PROPRIETOR */}
 
       <section className="owner-highlight">
-
         <div className="container owner-highlight-inner">
 
-           <Link
-          to="/"
-          className="brand"
-          onClick={() => setOpen(false)}
-        >
-
           <img
-  src="/assets/logo.jpg"
-  alt="PN Enterprises Logo"
-  height={75} width={75}
-  className="brand-logo"
-/>
-        
-
-        </Link>
+            src="/assets/logo.jpg"
+            alt="PN Enterprises Logo"
+            className="brand-logo"
+            height={75}
+            width={75}
+          />
 
 
           <div>
-
             <div className="section-label text-yellow-400">
               <span />
               PROPRIETOR
@@ -1280,64 +1191,51 @@ function About() {
               materials, dependable service and lasting business
               relationships.
             </p>
-
           </div>
 
         </div>
-
       </section>
 
 
       {/* MISSION AND VISION */}
 
       <section className="section-pad">
-
         <div className="container vision-grid">
 
           <div>
-
             <Target />
-
             <h3>Our Mission</h3>
 
             <p>
               To supply construction materials with a focus on
               quality, responsive service and customer satisfaction.
             </p>
-
           </div>
 
 
           <div>
-
             <Award />
-
             <h3>Our Vision</h3>
 
             <p>
               To build trusted relationships and contribute to
               stronger, more dependable construction projects.
             </p>
-
           </div>
 
         </div>
-
       </section>
 
     </>
-
   );
-
 }
 
 
 // =====================================================
-// 13. PRODUCTS PAGE
+// 14. PRODUCTS PAGE
 // =====================================================
 
 function Products() {
-
   const [filter, setFilter] = useState('All');
 
   const categories = [
@@ -1355,13 +1253,10 @@ function Products() {
 
 
   return (
-
     <>
 
       <PageHero
-
         eyebrow="OUR PRODUCTS"
-
         title={
           <>
             Construction materials
@@ -1369,25 +1264,16 @@ function Products() {
             <em>for your needs.</em>
           </>
         }
-
         sub="Explore the range of materials supplied by PN Enterprises. Send an enquiry for availability and delivery details."
-
         image={images.products}
-
       />
 
 
       <section className="section-pad products-section">
-
         <div className="container">
 
-
-          {/* PRODUCT FILTERS */}
-
           <div className="filter-tabs">
-
             {categories.map((category) => (
-
               <button
                 key={category}
                 onClick={() => setFilter(category)}
@@ -1399,101 +1285,74 @@ function Products() {
               >
                 {category}
               </button>
-
             ))}
-
           </div>
 
 
-          {/* COMPLETE PRODUCT CATALOGUE */}
-
           <div className="product-grid">
-
             {shown.map((p) => (
-
-              <ProductCard
-                key={p.name}
-                p={p}
-              />
-
+              <ProductCard key={p.name} p={p} />
             ))}
-
           </div>
 
 
           <p className="catalog-note">
-
             Product specifications and availability can be discussed
             directly with our team. No online prices or checkout.
-
           </p>
 
         </div>
-
       </section>
 
     </>
-
   );
-
 }
 
 
 // =====================================================
-// 14. WHY CHOOSE US PAGE
+// 15. WHY CHOOSE US PAGE
 // =====================================================
 
 function WhyUs() {
-
   const items = [
-
     [
       Award,
       'Quality-focused approach',
       'We aim to provide dependable construction materials suited to project requirements.'
     ],
-
     [
       Factory,
       'Manufacturing & supply',
       'A combination of fly ash brick manufacturing and building material supply.'
     ],
-
     [
       Truck,
       'Bulk & project support',
       'Discuss quantities, delivery locations and timelines with our team.'
     ],
-
     [
       MessageCircle,
       'Direct communication',
       'Speak directly with PN Enterprises about your material requirements.'
     ],
-
     [
       Package,
       'Product range',
       'Source key construction essentials through one business contact.'
     ],
-
     [
       ShieldCheck,
       'Customer relationships',
       'We value clear commitments and long-term customer trust.'
     ]
-
   ];
 
 
   return (
-
     <>
 
       <PageHero
-
         eyebrow="WHY CHOOSE US"
-
         title={
           <>
             Your reliable
@@ -1501,23 +1360,20 @@ function WhyUs() {
             <em>construction partner.</em>
           </>
         }
-
         sub="A practical, service-first approach to construction material manufacturing and supply."
-
         image={images.contact}
-
         downloadUrl="/quotation.pdf"
-
       />
 
-        <section className="section-pad">
 
+      {/* VIDEO SECTION */}
+
+      <section className="section-pad">
         <div className="container">
 
           <div className="section-heading">
 
             <div>
-
               <div className="section-label">
                 <span />
                 INSIDE PN ENTERPRISES
@@ -1528,7 +1384,6 @@ function WhyUs() {
                 <br />
                 <em>in action.</em>
               </h2>
-
             </div>
 
 
@@ -1540,54 +1395,27 @@ function WhyUs() {
           </div>
 
 
-          <div
-            className="product-grid featured-video-grid"
-            style={{
-              gridTemplateColumns: 'repeat(2, minmax(0, 1fr))'
-            }}
-          >
-
-            <VideoCard
-              src={videos.featured}
-              title="Inside PN Enterprises"
-              description="Explore our business activities and construction material operations."
-              featured={true}
-            />
-
-
-            <VideoCard
-              src={videos.manufacturing}
-              title="Our Manufacturing Process"
-              description="A closer look at our brick manufacturing activities."
-              featured={true}
-            />
-
-          </div>
+          <VideoSlider />
 
 
           <div className="center-action">
-
-            <Link
-              to="/about"
-              className="btn btn-dark"
-            >
+            <Link to="/about" className="btn btn-dark">
               Know more about us <ArrowRight />
             </Link>
-
           </div>
 
         </div>
-
       </section>
+
+
+      {/* WHY CHOOSE US */}
+
       <section className="section-pad">
-
         <div className="container">
-
 
           <div className="section-heading">
 
             <div>
-
               <div className="section-label">
                 <span />
                 THE PN APPROACH
@@ -1598,7 +1426,6 @@ function WhyUs() {
                 <br />
                 <em>every project.</em>
               </h2>
-
             </div>
 
 
@@ -1614,7 +1441,6 @@ function WhyUs() {
           <div className="reasons-grid">
 
             {items.map(([Icon, title, description], index) => (
-
               <motion.article
                 className="reason-card"
                 key={title}
@@ -1635,24 +1461,20 @@ function WhyUs() {
                 <p>{description}</p>
 
               </motion.article>
-
             ))}
 
           </div>
 
         </div>
-
       </section>
 
 
       {/* CTA */}
 
       <section className="owner-band">
-
         <div className="container owner-band-inner">
 
           <div>
-
             <div className="section-label text-yellow-400">
               <span />
               LET'S BUILD TOGETHER
@@ -1665,47 +1487,36 @@ function WhyUs() {
             <p>
               Send us your requirement and our team will follow up.
             </p>
-
           </div>
 
 
-          <Link
-            to="/contact"
-            className="btn btn-yellow"
-          >
+          <Link to="/contact" className="btn btn-yellow">
             Send inquiry <ArrowUpRight />
           </Link>
 
         </div>
-
       </section>
 
     </>
-
   );
-
 }
 
 
 // =====================================================
-// 15. CONTACT PAGE
+// 16. CONTACT PAGE
 // =====================================================
 
 function Contact() {
-
   const location = useLocation();
 
   const product = location.state?.product || '';
 
 
   return (
-
     <>
 
       <PageHero
-
         eyebrow="CONTACT PN ENTERPRISES"
-
         title={
           <>
             Let's discuss
@@ -1713,16 +1524,12 @@ function Contact() {
             <em>your requirement.</em>
           </>
         }
-
         sub="Get in touch for product enquiries, bulk requirements and construction material supply."
-
         image={images.contact}
-
       />
 
 
       <section className="section-pad contact-page">
-
         <div className="container contact-grid">
 
 
@@ -1752,9 +1559,7 @@ function Contact() {
 
             <div className="contact-details">
 
-
               <a href={`tel:${PHONE}`}>
-
                 <span>
                   <Phone />
                 </span>
@@ -1763,7 +1568,6 @@ function Contact() {
                   <small>CALL / MOBILE</small>
                   <b>+91 80806 13209</b>
                 </div>
-
               </a>
 
 
@@ -1772,7 +1576,6 @@ function Contact() {
                 target="_blank"
                 rel="noreferrer"
               >
-
                 <span>
                   <MessageCircle />
                 </span>
@@ -1781,12 +1584,10 @@ function Contact() {
                   <small>WHATSAPP</small>
                   <b>Chat with PN Enterprises</b>
                 </div>
-
               </a>
 
 
               <div>
-
                 <span>
                   <MapPin />
                 </span>
@@ -1795,12 +1596,10 @@ function Contact() {
                   <small>BUSINESS / FACTORY ADDRESS</small>
                   <b>{address}</b>
                 </div>
-
               </div>
 
 
               <div>
-
                 <span>
                   <Mail />
                 </span>
@@ -1809,7 +1608,6 @@ function Contact() {
                   <small>GSTIN</small>
                   <b>{GSTIN}</b>
                 </div>
-
               </div>
 
             </div>
@@ -1822,13 +1620,11 @@ function Contact() {
           <div className="contact-form-panel">
 
             <div className="panel-top">
-
               <span>PN / ENQUIRIES</span>
 
               <span className="live-dot">
                 ● WHATSAPP ENQUIRY
               </span>
-
             </div>
 
 
@@ -1846,24 +1642,19 @@ function Contact() {
           </div>
 
         </div>
-
       </section>
 
     </>
-
   );
-
 }
 
 
 // =====================================================
-// 16. MAIN APPLICATION SHELL
+// 17. MAIN APPLICATION SHELL
 // =====================================================
 
 function AppShell() {
-
   return (
-
     <>
 
       <Header />
@@ -1915,26 +1706,18 @@ function AppShell() {
       </a>
 
     </>
-
   );
-
 }
 
 
 // =====================================================
-// 17. APPLICATION ENTRY POINT
+// 18. APPLICATION ENTRY POINT
 // =====================================================
 
 export default function App() {
-
   return (
-
     <BrowserRouter>
-
       <AppShell />
-
     </BrowserRouter>
-
   );
-
 }
