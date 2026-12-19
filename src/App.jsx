@@ -173,12 +173,19 @@ function Header() {
           onClick={() => setOpen(false)}
         >
 
-          <BrickWall size={48} strokeWidth={1.7} />
+          <img
+  src="/assets/logo.jpg"
+  alt="PN Enterprises Logo"
+  height={48} width={48}
+  className="brand-logo"
+/>
 
-          <span>
-            PN <b>ENTERPRISES</b>
-            <small>BUILDING MATERIALS & SUPPLY</small>
-          </span>
+<span>
+  PN <b>ENTERPRISES</b>
+  <small>BUILDING MATERIALS & SUPPLY</small>
+</span>
+
+        
 
         </Link>
 
@@ -251,13 +258,19 @@ function Footer() {
 
           <Link to="/" className="brand footer-brand">
 
-            <BrickWall size={48} />
+           <img
+  src="/assets/logo.jpg"
+  alt="PN Enterprises Logo"
+  height={48} width={48}
+  className="brand-logo"
+/>
 
-            <span>
-              PN <b>ENTERPRISES</b>
-              <small>BUILDING MATERIALS & SUPPLY</small>
-            </span>
+<span>
+  PN <b>ENTERPRISES</b>
+  <small>BUILDING MATERIALS & SUPPLY</small>
+</span>
 
+           
           </Link>
 
 
@@ -1236,9 +1249,21 @@ function About() {
 
         <div className="container owner-highlight-inner">
 
-          <div className="owner-avatar">
-            <Users size={62} />
-          </div>
+           <Link
+          to="/"
+          className="brand"
+          onClick={() => setOpen(false)}
+        >
+
+          <img
+  src="/assets/logo.jpg"
+  alt="PN Enterprises Logo"
+  height={75} width={75}
+  className="brand-logo"
+/>
+        
+
+        </Link>
 
 
           <div>
@@ -1485,7 +1510,75 @@ function WhyUs() {
 
       />
 
+        <section className="section-pad">
 
+        <div className="container">
+
+          <div className="section-heading">
+
+            <div>
+
+              <div className="section-label">
+                <span />
+                INSIDE PN ENTERPRISES
+              </div>
+
+              <h2>
+                See our work
+                <br />
+                <em>in action.</em>
+              </h2>
+
+            </div>
+
+
+            <p>
+              Explore our business activities, materials and
+              manufacturing work through these featured videos.
+            </p>
+
+          </div>
+
+
+          <div
+            className="product-grid featured-video-grid"
+            style={{
+              gridTemplateColumns: 'repeat(2, minmax(0, 1fr))'
+            }}
+          >
+
+            <VideoCard
+              src={videos.featured}
+              title="Inside PN Enterprises"
+              description="Explore our business activities and construction material operations."
+              featured={true}
+            />
+
+
+            <VideoCard
+              src={videos.manufacturing}
+              title="Our Manufacturing Process"
+              description="A closer look at our brick manufacturing activities."
+              featured={true}
+            />
+
+          </div>
+
+
+          <div className="center-action">
+
+            <Link
+              to="/about"
+              className="btn btn-dark"
+            >
+              Know more about us <ArrowRight />
+            </Link>
+
+          </div>
+
+        </div>
+
+      </section>
       <section className="section-pad">
 
         <div className="container">
