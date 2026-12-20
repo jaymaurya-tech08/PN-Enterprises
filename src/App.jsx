@@ -305,21 +305,7 @@ function PageHero({
             {eyebrow}
           </div>
 
-          <h1>{title}</h1>
-
-          {downloadUrl && (
-            <a
-              href={downloadUrl}
-              download="PN-Enterprises-Quotation.pdf"
-              className="btn btn-yellow"
-              style={{ marginTop: '24px' }}
-            >
-              Download Quotation
-              <ArrowDownToLine size={18} />
-            </a>
-          )}
-
-          <p>{sub}</p>
+         
         </div>
 
 
@@ -780,13 +766,7 @@ function Home() {
                 Send an inquiry <ArrowRight />
               </Link>
 
-              <a
-                href="/quotation.pdf"
-                download="PN-Enterprises-Quotation.pdf"
-                className="btn btn-outline"
-              >
-                Download Quotation <ArrowDownToLine />
-              </a>
+              
 
             </div>
 
